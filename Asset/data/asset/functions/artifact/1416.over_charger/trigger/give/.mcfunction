@@ -1,14 +1,12 @@
-#> asset:artifact/1416.over_charger/trigger/give
+#> asset:artifact/1416.over_charger/trigger/give/
 #
 #
 #
 # @within function asset:artifact/1416.over_charger/trigger/3.main
 
 # 演出
-    particle dust 0.302 0.227 1 0.6 ~ ~-0.7 ~ 0.4 0.4 0.4 0 30 normal @a
-    playsound tsb_sounds:electric1 player @a ~ ~ ~ 0.4 1.3
-    playsound block.beacon.activate player @a ~ ~ ~ 1 1.8
-    playsound entity.illusioner.prepare_blindness player @a ~ ~ ~ 1 1.2
+    particle dust 0.302 0.227 1 0.6 ~ ~-0.7 ~ 1 0.4 1 0 30 normal @a
+    execute anchored eyes positioned ^ ^ ^0.5 run function asset:artifact/1416.over_charger/trigger/give/sound
 
 # バフを付与
     data modify storage api: Argument.ID set value 398

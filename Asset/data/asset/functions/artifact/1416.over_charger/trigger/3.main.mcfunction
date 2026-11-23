@@ -14,7 +14,7 @@
     function api:entity/mob/effect/get/from_id
 
 # バフがなければ付与
-    execute unless data storage api: Return.Effect run function asset:artifact/1416.over_charger/trigger/give
+    execute unless data storage api: Return.Effect run function asset:artifact/1416.over_charger/trigger/give/
 
 # 付与されていれば解除
-    execute if data storage api: Return.Effect run function asset:artifact/1416.over_charger/trigger/remove
+    execute if data storage api: Return.Effect run function asset:artifact/1416.over_charger/trigger/remove/
