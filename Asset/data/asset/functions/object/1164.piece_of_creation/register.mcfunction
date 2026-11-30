@@ -19,5 +19,3 @@
 # フィールド(オプション)
     data modify storage asset:object Field.Amount set value 0.05
     data modify storage asset:object Field.Duration set value 200
-    data modify storage asset:object Field.Heal set value 1
-    data modify storage asset:object Field.UserID set value -1

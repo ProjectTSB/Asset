@@ -13,10 +13,10 @@
     execute at @s run tp @s ~ ~ ~ ~3 ~
 
 #一番近くのプレイヤーにタグをつける
-    tag @p[gamemode=!spectator,tag=!Death,distance=..3] add 1164.Target
+    tag @p[gamemode=!spectator,tag=!Death,distance=..6] add 1164.Target
 
 # 近くのプレイヤーに自身の向きを変えずに追尾
-    execute at @s facing entity @p[tag=1164.Target,distance=..3] eyes positioned ^ ^ ^0.25 run tp @s ~ ~ ~
+    execute at @s facing entity @p[tag=1164.Target,distance=..6] eyes positioned ^ ^ ^0.25 run tp @s ~ ~ ~
 
 # playerとの接触処理
     execute positioned ~-0.5 ~-0.5 ~-0.5 if entity @p[tag=1164.Target,dx=0] run function asset:object/1164.piece_of_creation/tick/hit_player

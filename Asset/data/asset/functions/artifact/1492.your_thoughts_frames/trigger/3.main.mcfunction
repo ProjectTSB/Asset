@@ -4,10 +4,10 @@
 #
 # @within function asset:artifact/1492.your_thoughts_frames/trigger/2.check_condition
 
-# 性能として、水属性のビルドで手数があるビルドか、上振れたときだとかなりMPの回復の足しになるくらいがうれしい
-
 # 基本的な使用時の処理(MP消費や使用回数の処理など)を行う
     function asset:artifact/common/use/offhand
+
+# バランス調整用のメモ：効果時間が短く効果量の多いバフを、攻撃頻度が高い又は運が良けければ高頻度で付与したい
 
 # 攻撃対象の近くにオーブを召喚
     execute at @e[type=#lib:living,type=!player,tag=Victim,distance=..64,limit=1] run function asset:artifact/1492.your_thoughts_frames/trigger/summon
