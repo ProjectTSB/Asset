@@ -9,6 +9,7 @@
 
 # ここから先は神器側の効果の処理を書く
 
+# 調整のメモ：使い続けることで本領を発揮できるサポート神器。ダメージは低めで使用中脚が大きく遅くなる代わりに使い続けることでMP回復量多めデバフ付与
 # 演出
     execute anchored eyes positioned ^ ^ ^0.5 run playsound minecraft:item.glow_ink_sac.use player @a ~ ~ ~ 0.2 0.8
     execute if predicate lib:random_pass_per/2 run playsound minecraft:entity.allay.item_given player @a ~ ~ ~ 2 1.3
