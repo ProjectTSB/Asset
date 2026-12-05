@@ -15,7 +15,7 @@
 # 神器の名前 (TextComponentString)
     data modify storage asset:artifact Name set value '[{"text":"『継","color":"#FB9B66"},{"text":"想","color":"#EFAC64"},{"text":"の","color":"#D6C861"},{"text":"額","color":"#A7EB5D"},{"text":"縁』","color":"#7EFF5B"}]'
 # 神器の説明文 (TextComponentString[])
-    data modify storage asset:artifact Lore set value ['{"text":"前方に敵を追尾する絵の具の玉を撃ち出し","color":"white"}','{"text":"命中した敵の水耐性を一瞬だけ-15%させる","color":"white"}','{"text":"この神器を連続して使い続けるほど連射が速くなる","color":"white"}','{"text":"「想いは繋がり、継がれゆくもの。そんな気がするの」","color":"gray"}']
+    data modify storage asset:artifact Lore set value ['{"text":"前方に敵を追尾する絵の具の玉を撃ち出し","color":"white"}','{"text":"命中した敵の水耐性を一瞬だけ-15%させる","color":"white"}','{"text":"この神器を継続して使い続けるほど連射が速くなる","color":"white"}','{"text":"「想いは繋がり、継がれゆくもの。そんな気がするの」","color":"gray"}']
 # 消費アイテム ({Item: TextComponent, Count: int, Extra?: TextComponent}) (オプション)
     # data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"item.minecraft.stick"}'
     # data modify storage asset:artifact ConsumeItem.Count set value 1
