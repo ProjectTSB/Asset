@@ -1,8 +1,8 @@
-#> asset:artifact/1579.someone__thoughts_frames/keep_using_item/fire_timing
+#> asset:artifact/1579.someone_thoughts_frames/keep_using_item/fire_timing
 #
 # 使用時間から発射tickかを判定する
 #
-# @within function asset:artifact/1579.someone__thoughts_frames/keep_using_item/2.check_condition
+# @within function asset:artifact/1579.someone_thoughts_frames/keep_using_item/2.check_condition
 
 #> Private
 # @private

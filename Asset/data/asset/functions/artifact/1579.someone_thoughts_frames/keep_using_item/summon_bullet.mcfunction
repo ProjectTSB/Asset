@@ -1,8 +1,8 @@
-#> asset:artifact/1579.someone__thoughts_frames/keep_using_item/summon_bullet
+#> asset:artifact/1579.someone_thoughts_frames/keep_using_item/summon_bullet
 #
 # 召喚
 #
-# @within function asset:artifact/1579.someone__thoughts_frames/keep_using_item/3.main
+# @within function asset:artifact/1579.someone_thoughts_frames/keep_using_item/3.main
 
 # 拡散
     execute store result storage asset:temp Args.Yaw int 1 run random value -20..20
@@ -18,7 +18,7 @@
     data modify storage api: Argument.FieldOverride.Effect set value {Amount:-0.15d,Duration:2}
 
 # 召喚
-    function asset:artifact/1579.someone__thoughts_frames/keep_using_item/summon_bullet.m with storage asset:temp Args
+    function asset:artifact/1579.someone_thoughts_frames/keep_using_item/summon_bullet.m with storage asset:temp Args
 
 # リセット
     data remove storage asset:temp Args

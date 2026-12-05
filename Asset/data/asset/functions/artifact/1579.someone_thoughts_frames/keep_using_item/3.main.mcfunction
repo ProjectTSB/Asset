@@ -1,8 +1,8 @@
-#> asset:artifact/1579.someone__thoughts_frames/keep_using_item/3.main
+#> asset:artifact/1579.someone_thoughts_frames/keep_using_item/3.main
 #
 # 神器のメイン処理部
 #
-# @within function asset:artifact/1579.someone__thoughts_frames/keep_using_item/2.check_condition
+# @within function asset:artifact/1579.someone_thoughts_frames/keep_using_item/2.check_condition
 
 # 基本的な使用時の処理(MP消費や使用回数の処理など)を行う
     function asset:artifact/common/use/mainhand
@@ -16,4 +16,4 @@
     execute if predicate lib:random_pass_per/10 run playsound minecraft:entity.allay.item_thrown player @a ~ ~ ~ 1 1
 
 # 弾を発射
-    execute anchored eyes positioned ^ ^-0.2 ^0.8 positioned ~ ~-0.2 ~ run function asset:artifact/1579.someone__thoughts_frames/keep_using_item/summon_bullet
+    execute anchored eyes positioned ^ ^-0.2 ^0.8 positioned ~ ~-0.2 ~ run function asset:artifact/1579.someone_thoughts_frames/keep_using_item/summon_bullet
