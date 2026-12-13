@@ -31,10 +31,11 @@
 
 # 攻撃時演出
     execute at @e[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..12.5] run particle block ice ~ ~ ~ 1 1 1 0 100
+    execute at @e[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..12.5] rotated as @s run function asset:artifact/1462.ice_brand_arts_spear/trigger/hit_ring
     playsound block.glass.break player @a ~ ~ ~ 0.7 1.2
     playsound item.trident.riptide_1 player @a ~ ~ ~ 0.4 1.4
     playsound item.trident.throw player @a ~ ~ ~ 1 1
-    execute at @s anchored eyes run function asset:artifact/1462.ice_brand_arts_spear/trigger/yari
+    execute at @s anchored eyes positioned ^ ^-0.25 ^ run function asset:artifact/1462.ice_brand_arts_spear/trigger/yari
 
 # 威力計算
     # 基礎ダメージ決定
