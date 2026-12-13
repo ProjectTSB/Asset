@@ -13,7 +13,7 @@
 
 # 紐づいている対象に追従
     scoreboard players operation $O1211.MobUUID Temporary = @s O1211.MobUUID
-    execute as @e[type=#lib:living_without_player,tag=Enemy,tag=!Death,distance=..50,limit=1] at @s if score @s MobUUID = $O1211.MobUUID Temporary anchored eyes positioned ^ ^ ^ run tp @e[type=item_display,tag=this,limit=1,distance..5] ^ ^ ^
+    execute as @e[type=#lib:living_without_player,tag=Enemy,tag=!Death,distance=..50,limit=1] at @s if score @s MobUUID = $O1211.MobUUID Temporary anchored eyes positioned ^ ^ ^ run tp @e[type=item_display,tag=this,distance=..5,limit=1] ^ ^ ^
 
 # リセット
     scoreboard players reset $O1211.MobUUID
