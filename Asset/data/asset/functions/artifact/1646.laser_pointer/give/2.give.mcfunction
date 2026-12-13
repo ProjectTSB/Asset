@@ -15,7 +15,7 @@
 # 神器の名前 (TextComponentString)
     data modify storage asset:artifact Name set value '{"text": "レーザーポインター"}'
 # 神器の説明文 (TextComponentString[])
-    data modify storage asset:artifact Lore set value ['{"text": "視点の先の敵を一体ロックオンする。"}', '{"text": "再使用でロックオンを重ね、その回数分ダメージが上昇する(最大10回)。"}', '{"text": "攻撃を重ねがけた分だけ、MP回復量も増える(最大20)。"}', '{"text": "重ねがけたロックオンが最大になると、レーザーが赤くなる。"}', '{"text": "他のプレイヤーによるロックオンには干渉できない。"}', '{"text": "ハイ、ここ注目ポイントです！", "color": "gray"}']
+    data modify storage asset:artifact Lore set value ['{"text": "視点先の敵を一体ロックオンする。"}', '{"text": "再使用でロックオンを重ねがけることができ、"}', '{"text": "1.5秒以内にロックオンした回数に比例して"}', '{"text": "ダメージとMP回復量が上昇する(それぞれ最大150、20)。"}', '{"text": "重ねがけたロックオン回数が最大になると、レーザーが赤くなる。"}', '{"text": "他のプレイヤーによるロックオンには干渉できない。"}', '{"text": "ハイ、ここ注目ポイントです！", "color": "gray"}']
 # 消費アイテム ({Item: TextComponent, Count: int, Extra?: TextComponent}) (オプション)
     # data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"item.minecraft.stick"}'
     # data modify storage asset:artifact ConsumeItem.Count set value 1
@@ -47,10 +47,10 @@
 # MP回復量 (int)
     data modify storage asset:artifact MPHealWhenHit set value 2
 # 神器のクールダウン (int) (オプション)
-    data modify storage asset:artifact LocalCooldown set value 100
+    # data modify storage asset:artifact LocalCooldown set value
 # 種別クールダウン ({Type: string, Duration: int}) (オプション)
     data modify storage asset:artifact TypeCooldown.Type set value "shortRange"
-    data modify storage asset:artifact TypeCooldown.Duration set value 40
+    data modify storage asset:artifact TypeCooldown.Duration set value 1
 # グローバルクールダウン (int) (オプション)
     # data modify storage asset:artifact SpecialCooldown set value
 # クールダウンによる使用不可のメッセージを非表示にするか否か (boolean) (オプション)
