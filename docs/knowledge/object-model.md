@@ -14,7 +14,13 @@ Mob／Object の個別 mcfunction は、型定義・継承・メソッド・イ�
 
 同じ `register`、`alias`、`tick` という名前でも、カテゴリをまたいで意味を一律に解釈しない。
 
-個別Asset間の連携は公開API・共通契約を通す（ユーザー方針）。相手の内部関数、所有するタグ・score・storage・modifierを直接扱わない。Artifact→EffectもEffect→Artifactも同じで、`@within` を両者へ広げるだけでは責務の分離にならない。既存の共通APIや継承の呼出契約とは区別する。
+個別Asset間の連携は公開API・共通契約を通し、相手の内部関数、所有するタグ・score・storage・modifierを直接扱う構成は基本的に避ける（ユーザー方針）。Artifact→EffectもEffect→Artifactも同じである。
+
+実装・レビューでは、そのAssetで実現したい振る舞いを先に確認し、本当にその実装でなければ実現できないかを検討する。既存APIの入力・操作・実行時点で要件を満たせるか、各Assetが自身の状態と寿命を管理する構成で実現できるかを現行の契約と照合する。既存コードに同じ直接連携があることや、`@within` で利用可能なことだけを採用理由にしない。
+
+既存APIでは必要な操作を実現できず、Asset間でtag・scoreを共有する場合は、提供側の `_index.d.mcfunction` 等で連携用の識別子を宣言し、`@within` に必要な他Assetの利用箇所をできる限り狭く指定する。直接連携の必要性と、識別子の公開範囲が適切かは別々に確認する。内部状態を広く公開することや、呼ぶためだけに内部関数の可視性を広げることは避ける。既存の共通APIや継承の呼出契約とは区別する。
+
+[『世界』のナイフのObject側宣言](../../Asset/data/asset/functions/object/1066.knife/_index.d.mcfunction) は、`1066.API.UserID` と `1066.API.TimeStop` を必要なArtifact・Effectへ公開する例である。[Artifactの本数判定](../../Asset/data/asset/functions/artifact/0837.the_world_knife/trigger/2.check_condition.mcfunction) は所有者scoreを参照し、[Effectの終了処理](../../Asset/data/asset/functions/effect/0277.the_world/end/remove_tag.mcfunction) は停止タグを外す。Objectの停止・再開を既存API経由では実現できないことが、直接連携を採用する理由である（ユーザー確認済み）。APIで要件を満たせる別の機能にも同じ方式を適用する根拠にはせず、APIの機能が変わった場合も採用条件を見直す。
 
 ## Mob／Object のクラス定義とフィールド
 
@@ -79,17 +85,11 @@ Mob／Object のイベント処理では、本体が個体の OhMyDat Field を 
 
 ## 実例: abstract_gravity_projectileは物理弾と論理Objectを分ける
 
-[0005のsummon](../../Asset/data/asset/functions/object/0005.abstract_gravity_projectile/summon/m.mcfunction) はsnowballに `ObjectInit` のmarkerを乗せる。物理的な移動・衝突は乗り物のsnowball、Fieldとメソッドは乗客のmarkerが担う。[tick](../../Asset/data/asset/functions/object/0005.abstract_gravity_projectile/tick/.mcfunction) は乗り物がなくなったことをhitの契機として使い、寿命切れは乗り物が残っている場合のrange_overへ分ける。[kill](../../Asset/data/asset/functions/object/0005.abstract_gravity_projectile/kill/.mcfunction) は乗り物を消してから論理Object自身を消す。見える弾と `@s` を同一entityとして読んだり、片方だけを消して終了したと扱ったりしない。
+[0005のsummon](../../Asset/data/asset/functions/object/0005.abstract_gravity_projectile/summon/m.mcfunction) はsnowballに `ObjectInit` のmarkerを乗せる。物理的な移動・衝突は乗り物のsnowball、FieldとメソッドはPassengerのmarkerが担う。[tick](../../Asset/data/asset/functions/object/0005.abstract_gravity_projectile/tick/.mcfunction) は乗り物がなくなったことをhitの契機として使い、寿命切れは乗り物が残っている場合のrange_overへ分ける。[kill](../../Asset/data/asset/functions/object/0005.abstract_gravity_projectile/kill/.mcfunction) は乗り物を消してから論理Object自身を消す。見える弾と `@s` を同一entityとして読んだり、片方だけを消して終了したと扱ったりしない。
 
 ## Effect の別モデル
 
-Effect のインスタンスは、エンティティ本体ではなく個体の OhMyDat `Effects[]` の各要素である。各要素が ID、Duration、Stack、Field 等を持つ。イベント時にその要素の Field が `this` に展開され、処理後に要素へ戻される。
-
-Mob／Object の数値 alias と親配列探索ではなく、function tag の ID 条件付き wrapper と、ROM に記録した単一親チェーンで register／固定イベントを解決する。イベントは given、re-given、tick、remove、end。Mob／Object の任意メソッドや同じスタック構成を前提にしない。
-
-例として [0079.poison の register](../../Asset/data/asset/functions/effect/0079.poison/register.mcfunction) は [0029.poison の register](../../Asset/data/asset/functions/effect/0029.poison/register.mcfunction) を継承し、ID と解除条件を上書きする。子に tick 実装がなく、[親の tick](../../Asset/data/asset/functions/effect/0029.poison/tick/.mcfunction) が継承した個体 Field の `this.Tick` を更新する。
-
-再付与時の `PreviousField` は旧 Field の snapshot であり、永続フィールドそのものではない。前回 stack と今回 stack の境界を検出する既存セット Effect は、given/re-given の末尾で現在値を `this.PrevStack` に保存する。解除レベルは Wiki が Lv4 を「運用上未使用」とする一方、現行 `0244.aurora_armor` と `0246.flame_devil_armor` は `RequireClearLv 4` を使うため、その記述は現状には採用しない。
+Effectは付与先の `Effects[]` の各要素をインスタンスとする。Mob／Objectとは継承・イベント配送が異なるため、定義・再付与・寿命・自己終了は [Effectの設計と実装](effect.md) を参照する。
 
 ## 変更前に確認すること
 
@@ -99,4 +99,4 @@ Mob／Object の数値 alias と親配列探索ではなく、function tag の I
 4. 親の契約を変える場合は派生型を検索する。子へ実装を追加する場合は、失われる自動 fallback がないか確認する。
 5. ネストした生成・メソッド呼び出しや失敗経路で、外側の個体・ID・Field を壊さないか確認する。
 
-本体の根拠を辿る入口: [Object 生成と FieldOverride](https://github.com/ProjectTSB/TheSkyBlessing/blob/f88cdd5bcb2216d24b26e48684f4a7951a686c94/TheSkyBlessing/data/api/functions/object/core/summon.mcfunction)、[Object の Field 読込・保存](https://github.com/ProjectTSB/TheSkyBlessing/blob/f88cdd5bcb2216d24b26e48684f4a7951a686c94/TheSkyBlessing/data/asset_manager/functions/object/triggers/tick.mcfunction)、[任意メソッドの親探索](https://github.com/ProjectTSB/TheSkyBlessing/blob/f88cdd5bcb2216d24b26e48684f4a7951a686c94/TheSkyBlessing/data/asset_manager/functions/object/call_method/call_super_methods/.mcfunction)、[Effect のインスタンス更新](https://github.com/ProjectTSB/TheSkyBlessing/blob/f88cdd5bcb2216d24b26e48684f4a7951a686c94/TheSkyBlessing/data/asset_manager/functions/effect/foreach.mcfunction)。リンク先は確認時点の実装であり、変更時には対象ブランチの現行コードを確認する。
+本体の根拠を辿る入口: [Object 生成と FieldOverride](https://github.com/ProjectTSB/TheSkyBlessing/blob/f88cdd5bcb2216d24b26e48684f4a7951a686c94/TheSkyBlessing/data/api/functions/object/core/summon.mcfunction)、[Object の Field 読込・保存](https://github.com/ProjectTSB/TheSkyBlessing/blob/f88cdd5bcb2216d24b26e48684f4a7951a686c94/TheSkyBlessing/data/asset_manager/functions/object/triggers/tick.mcfunction)、[任意メソッドの親探索](https://github.com/ProjectTSB/TheSkyBlessing/blob/f88cdd5bcb2216d24b26e48684f4a7951a686c94/TheSkyBlessing/data/asset_manager/functions/object/call_method/call_super_methods/.mcfunction)。リンク先は確認時点の実装であり、変更時には対象ブランチの現行コードを確認する。

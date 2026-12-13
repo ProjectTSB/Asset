@@ -28,17 +28,45 @@ DeathMessageの書式例は [Thunder の命中処理](../../Asset/data/asset/fun
 
 神器tickの対象状態と公開タグは、依存先TheSkyBlessingの `docs/knowledge/runtime-and-assets.md`「神器tickと死亡・スペクテイター」を参照する。装備回収と発動経路の停止を混同せず、仕様で必要な条件を `2.check_condition` に置く。
 
+## 属性表示と実際の攻撃、クールダウンの指定を揃える
+
+神器の `AttackInfo.AttackType`／`ElementType` はLore用の配列で、表示する属性を列挙する。実際の攻撃はDamage APIへ単一の属性を渡す。値の一覧と計算規則は、依存先TheSkyBlessingの `docs/knowledge/api-and-storage.md`「攻撃の属性と能力値のAttributesを区別する」を参照する。
+
+[Elemental Swordのgive](../../Asset/data/asset/functions/artifact/0057.elemental_sword/give/2.give.mcfunction) は火・水・雷を列挙し、[発動処理](../../Asset/data/asset/functions/artifact/0057.elemental_sword/trigger/3.main.mcfunction) は使用回数から一つを選んで `Argument.ElementType` へ渡す。複数の属性がLoreにあることは、一回のdamageにすべての属性が適用される意味ではない。属性を変える実装では、Lore・API引数・演出の三箇所が同じ仕様を表すか確認する。
+
+クールダウンは攻撃属性とは分け、どの神器・プレイヤーと待ち時間を共有したいかで決める。アイテム個体のLCD、プレイヤーごとの種別TCD、全プレイヤーの該当神器で共有するGCDを使い分ける。GCDの定義名は `SpecialCooldown` である。TCDではType・Durationをgiveに定義し、発動時の共通checkと共通useへ接続する。[Call Elemental Familiar](../../Asset/data/asset/functions/artifact/0295.call_elemental_familiar/give/2.give.mcfunction) は主種別に `summon` の600tick、第二種別に `longRange` の80tickを指定する実例である。二系統を使う設計の例であり、数値は他の神器の既定値ではない。共有範囲・更新・減算の契約は、依存先TheSkyBlessingの `docs/knowledge/runtime-and-assets.md`「LCD・TCD・GCDは共有範囲と時間の進め方で選ぶ」にある。
+
+種別を追加する場合は本体の判定・表示に加え、Assetの [表出力スクリプト](../../scripts/update-artifact-spreadsheet.scala.sc) のCooldownType解釈も確認する。既存の四種を使う神器の追加と、新種別の導入を同じ作業として扱わない。
+
+## 範囲攻撃のダメージ計算と一撃の区切り
+
+`single_damage_session`（以下SDS）は、拡張当たり判定を介した同じMobへの重複ダメージを防ぐために使う。
+
+同じMobの複数のExtendedCollisionを拾う攻撃で、一撃につき一回だけダメージを適用したい場合は、対象処理全体を `api:damage/single_damage_session/open`／`close` で囲む。命中箇所によって威力が変わる場合は、優先する判定を先に処理する。[stone_cutter_chainsawの命中処理](../../Asset/data/asset/functions/artifact/0471.stone_cutter_chainsaw/trigger/3.main.mcfunction) はクリティカル判定と通常判定を一つのセッションに含め、クリティカル側を先に適用する。多重命中を想定して威力を調整する攻撃へ導入すると命中回数が変わるため、[追加当たり判定へのダメージ調整](runtime-and-tools.md) と区別する。
+
+対象ごとにダメージを抽選・補正する既存例は [blade_of_dawnのdamage](../../Asset/data/asset/functions/artifact/1258.blade_of_dawn/trigger/damage.mcfunction) で、毎回補正前の値を設定し、modifier・damage・resetを呼ぶ。SDSは対象ごとのresetを挟んでも拡張当たり判定の処理済み記録を維持するが、Attackイベントを集約する機能ではない。通常entityへの反復呼び出しも制限しない。適用範囲と後始末は、本体の `TheSkyBlessing/data/api/functions/damage/single_damage_session/` と `damage/core/reset.mcfunction` を確認する。
+
+神器の攻撃トリガーで一撃の全対象を参照する処理は、`asset:context Attack.To` に必要な対象集合が入っているか確認する。現行の集約はmodifierの呼び出し単位で、攻撃元でmodifierを一度呼び、対象ごとにdamageを呼び、最後にresetする構成では対象が一つのイベントにまとまる。黎明の刃のように対象ごとにmodifierを呼ぶ構成では、SDS内でもイベントが分かれる。これは一回の範囲攻撃内で対象集合が分かれる問題であり、設置型の攻撃が一定間隔で繰り返され、それぞれ別イベントになることとは区別する。集約の契約は、本体の `docs/knowledge/api-and-storage.md`「攻撃の属性と能力値のAttributesを区別する」を参照する。
+
 ## 使用の継続・解除と、発動時の情報の保持
 
 スニークの一定時間到達で一度発動させる場合と、その時間以降ずっと発動させる場合は、`sneak/<N>s` と `sneak/keep/<N>s` の配送を使い分ける。slotごとの時間とcontextの絞り込みは、依存先TheSkyBlessingの `docs/knowledge/runtime-and-assets.md`「遅延・再入・破棄をイベント境界から読む」を参照する。
 
 [Sacred Hardener](../../Asset/data/asset/functions/artifact/1220.sacred_hardener/trigger/3.main.mcfunction) は、防具セットを扱う条件のとき共通useを合計4回呼び、4回分の消費を処理する。同じ関数を連続して呼んでいても重複とは限らない。なお、この神器の `click.carrot_on_a_stick` 登録は旧実装の残りである（ユーザー確認済み）。`using_item` と併記されていることを、新規実装で両方へ登録する理由にしない。共通useの一回分の副作用と、その神器が必要とする使用回数を合わせて判断する。
 
-### 再付与を継続入力として使う
+### 使用時間と解除イベントでチャージを管理する
 
-押し続ける間はチャージし、入力が途切れたら発動する実装では、短命Effectの再付与を継続通知、失効を終了通知として使える。開始時の消費・cooldownと継続入力の処理は分ける。
+長押しの段階を表示し、離した瞬間に発動させる場合は、`UsingItemTime.mainhand` で段階の到達を判定し、開始時と段階更新時だけEffectを付与する。チャージEffectは `Duration:2147483647` とし、継続通知のための再付与や失効による発動を使わない。[オーロラサイスの継続処理](../../Asset/data/asset/functions/artifact/1227.aurora_scythe/using_item/charge.mcfunction) と [使用解除](../../Asset/data/asset/functions/artifact/1227.aurora_scythe/release_using_item/3.main.mcfunction) が実例で、PR #2122と同じイベント分担である。
 
-[Deep Azure の条件判定](../../Asset/data/asset/functions/artifact/1256.deep_azure/trigger/2.check_condition.mcfunction) は、チャージEffect 329があれば共通checkより先に [charge](../../Asset/data/asset/functions/artifact/1256.deep_azure/trigger/charge.mcfunction) へ進む。初回のcommon useが始めるcooldownを、チャージ継続のたびに判定し直さないためである。Duration/MaxDurationが1のEffectをusing_itemで再付与し、再付与が途切れた後の [end](../../Asset/data/asset/functions/effect/0329.charge_of_deep_azure/end/.mcfunction) を攻撃Effectへの移行に使う。[re-given](../../Asset/data/asset/functions/effect/0329.charge_of_deep_azure/re-given/.mcfunction) は `PreviousField` からダメージと蓄積値を引き継ぐ。開始・継続・終了を別の処理として読み、継続側に初回と同じMP消費やcooldown判定を一律追加しない。入力から終了イベントまでの実際の時刻は本体のEffect処理順にも依存する。
+初回だけ共通checkとuseを呼び、継続時はチャージEffectの存在から処理へ進む。段階更新時は取得した `Return.Effect.Field` を `FieldOverride` へ渡し、開始時の威力や追加MP回復量を保持する。使用解除ではその値を攻撃へ渡してチャージを削除する。mainhandの装備解除では発動させず、チャージだけを削除する。同IDの別個体への持ち替えでも解除し、装備解除contextは本体の `architecture.md`「装備は前回との差から有効状態を組み直す」を参照する。
+
+1228の致命的チャージはEffect 320の本体表示とスタック表示を有効にする。発射中の威力は神器内の作業データへ保存し、Damage APIが共有の戻り値を更新しても保持する。
+
+トースターはチャージ表示用のEffect 415と、使用解除後の発射用Effect 416を分ける。装備解除では415だけを削除し、発射開始後は416が2枚のパンを1tickずつずらして射出する。416が残る間は次のチャージを開始しない。チャージ表示の寿命と発射処理の寿命を同じEffectで管理しない実例である。
+
+### 持ち替えでチャージを引き継がせない
+
+チャージを使用中の神器に限定する場合、発射時だけでなく装備解除時にもチャージ用Effectを削除する。[Volt-Raveの装備解除](../../Asset/data/asset/functions/artifact/1619.volt_rave/dis_equip/2.main.mcfunction) はmainhandから外したときにEffect 394の削除を要求し、発射処理は呼ばない。同IDの別個体へ持ち替える場合もチャージを解除する。持ち替え検出とdis_equipのcontextは、依存先TheSkyBlessingの `architecture.md`「装備は前回との差から有効状態を組み直す」を参照する。
 
 ### 共有効果は最後の所持がなくなったときに解除する
 
@@ -48,7 +76,7 @@ DeathMessageの書式例は [Thunder の命中処理](../../Asset/data/asset/fun
 
 ### 遅延する攻撃へ発動時の値を渡す
 
-遅れて実行する処理には、発動時の値を固定するのか、命中時に取り直すのかを決めて渡す。共有ArgumentやPersistentArgumentの名称から寿命を仮定しない。遅れて命中する攻撃では、発動時の追加MP回復量も保存する。[Aurora Scythe の発動](../../Asset/data/asset/functions/artifact/1227.aurora_scythe/trigger/3.main.mcfunction) は `PersistentArgument.AdditionalMPHeal` を `FieldOverride.AdditionalMPHeal` へ渡し、[チャージEffectの終了](../../Asset/data/asset/functions/effect/0315.charge_of_aurora_scythe/end/.mcfunction) から次の攻撃へ引き継ぐ。[Thunder Stiletto の命中](../../Asset/data/asset/functions/object/1130.thunder_stiletto/hit_entity/.mcfunction) はFieldの値を `Argument.AdditionalMPHeal` へ戻す実例である。Persistent値の有効期間とDamage APIの既定値は、依存先TheSkyBlessingの `api-and-storage.md` の契約に従う。
+遅れて実行する処理には、発動時の値を固定するのか、命中時に取り直すのかを決めて渡す。共有ArgumentやPersistentArgumentの名称から寿命を仮定しない。遅れて命中する攻撃では、発動時の追加MP回復量も保存する。[Aurora Scythe の発動](../../Asset/data/asset/functions/artifact/1227.aurora_scythe/using_item/3.main.mcfunction) は `PersistentArgument.AdditionalMPHeal` を `FieldOverride.AdditionalMPHeal` へ渡し、[使用解除時の発動](../../Asset/data/asset/functions/artifact/1227.aurora_scythe/release_using_item/3.main.mcfunction) から次の攻撃へ引き継ぐ。[Thunder Stiletto の命中](../../Asset/data/asset/functions/object/1130.thunder_stiletto/hit_entity/.mcfunction) はFieldの値を `Argument.AdditionalMPHeal` へ戻す実例である。Persistent値の有効期間とDamage APIの既定値は、依存先TheSkyBlessingの `api-and-storage.md` の契約に従う。
 
 ### 固定ダメージと独立した防壁を区別する
 
@@ -60,4 +88,46 @@ DeathMessageの書式例は [Thunder の命中処理](../../Asset/data/asset/fun
 
 [簡易革防具](../../Asset/data/asset/functions/artifact/0090.leather_armor_set/trigger/3.main.mcfunction) 等の `RepairCost:9999` は、金床でエンチャント本を合成し、その防具へエンチャントを付けることを防ぐための指定である（ユーザー確認済み）。改名を含むすべての金床操作を禁止するという説明へ広げない。
 
-[Aurora Scythe](../../Asset/data/asset/functions/artifact/1227.aurora_scythe/trigger/3.main.mcfunction) のダメージ1.5倍はMP30%以下が現行仕様で、40%以下とするコメントが古い（ユーザー確認済み）。閾値のレビューでコメント側へ実装を揃えない。
+[Aurora Scythe](../../Asset/data/asset/functions/artifact/1227.aurora_scythe/using_item/3.main.mcfunction) のダメージ1.5倍はMP30%以下が現行仕様である（ユーザー確認済み）。
+
+## 装備と効果の寿命を分ける
+
+### 装備解除後も続く待機状態を持つ
+
+再使用までの待ち時間が装備解除後も続く仕様では、装備中の効果と再付与を禁止する状態を別々に持つ。装備解除で前者を消しても後者を残せるよう、生成・解除する主体と寿命を分ける。装備中のtickだけで時間を減らすと、外している間に進むという仕様を満たせない。
+
+Effectは、付与先に状態を持たせ、本体のEffect処理と表示・解除規則を利用したい場合の選択肢になる。[双律の印章の条件判定](../../Asset/data/asset/functions/artifact/1412.seal_of_dual_rhythm/trigger/2.check_condition.mcfunction) は効果と待機用Effectの存在を確認し、[装備解除](../../Asset/data/asset/functions/artifact/1412.seal_of_dual_rhythm/trigger/dis_equip/main.mcfunction) は効果だけを削除する。[待機用Effectの定義](../../Asset/data/asset/functions/effect/0401.dual_rhythm_cooldown/register.mcfunction) は表示・死亡時の扱いを持ち、付与時に指定された時間を装備と独立して管理する。
+
+選ぶ前に、待機状態を誰が持つか、死亡・解除スキルで消えてよいか、何の時間を数えるかを決める。この方式は本体が対象を処理するtickを数えるもので、未接続・サーバー停止中も実時間で進むタイマーではない。装備している間だけ進めたい仕様にもそのまま転用しない。表示、悪い効果の分類、解除レベルは待機状態ごとの設計値である。
+
+### 効果の付与と、その効果の振る舞いを分担する
+
+効果を神器以外から付与しても同じ振る舞いにしたい場合、神器は付与条件と装備解除時の削除要求を担当し、Effectは自身の接触判定・補正・終了を担当する。[軽減Effectのtick](../../Asset/data/asset/functions/effect/0399.dual_rhythm_guard/tick/.mcfunction) と [移譲処理](../../Asset/data/asset/functions/effect/0399.dual_rhythm_guard/tick/transfer.mcfunction) がその実例である。神器からEffectの内部タグ・Field・modifierを直接操作せず、公開APIと [カテゴリ間の契約](object-model.md#カテゴリごとの違い) を使う。
+
+一方、装備slotや神器固有の使用条件が必要な処理までEffectへ移すと、その入力を失う。共通化の境界はファイル数ではなく、どこから付与されても成立する効果か、装備・操作に依存する条件かで決める。
+
+### 付与元と付与先の終了条件を別々に決める
+
+他人へ効果を付与する神器では、付与元の装備解除・死亡と、付与先の死亡を別々に仕様化する。付与元への連動が必要か、どの終了を移譲の契機とするかの判断は [Effectの寿命設計](effect.md#付与元と付与先の終了条件を別々に決める) に従う。
+
+### 付与要求と実際の発効を区別する
+
+常時効果を補充する処理では、「存在しないときに付与する」のか、「発効済みの効果へ反応する」のかを分ける。前者は付与待ち・削除待ちも含む存在確認で重複要求を防ぎ、後者はEffectのイベントとその入力条件に従って実行する。神器がEffectの内部状態を読み解いて独自の発動条件を増やす方式へ一律に置き換えない。
+
+双律の印章は神器側で存在だけを確認し、接触処理をEffectのtickへ置く例である。given/re-givenと通常tickの配送、削除予約、再付与の反映時点は本体の契約に依存する。実行順を確認せず「giveしたコマンドの直後から有効」「両者へ同じtickに反映する」と仮定しない。[再付与と自己終了の読み方](effect.md#再付与時の処理は効果の変化に合わせる) も参照する。
+
+### 実例：双律の印章の寿命の選択
+
+[1412 双律の印章](../../Asset/data/asset/functions/artifact/1412.seal_of_dual_rhythm) は、軽減中・移譲後の待機中・再付与可能の状態を、効果と待機用Effectの有無で表す。
+
+| 状態・効果 | 付与先 | 終了・継続の選択 |
+| --- | --- | --- |
+| 399：被ダメージ10%軽減 | 装備者 | 接触移譲・装備解除・本人の死亡で終了。死亡時は本体のremove処理で補正を解除する |
+| 400：与ダメージ20%増加 | 接触した相手1人 | 15秒で失効、再付与で時間更新、重複なし。付与先の死亡で解除し、付与元の死亡には連動しない |
+| 401：軽減の再付与待ち | 移譲元 | 60秒。本体の処理中は装備解除・死亡・リスポーン待ちでも残り時間が減る。表示あり、悪い効果、解除レベル3 |
+
+接触は足元から高さ2、水平方向は本人を中心とする1×2×1のboxと相手の当たり判定との重なりで判定し、同時接触では最も近い1人へ付与する。ユーザー指定により、小さな箱を作る二段判定より読みやすさを優先する。399は `ProcessOnDied:"remove"` とし、リスポーン待ちの接触tickも本体の標準処理に従って停止する。これらはこの神器の仕様であり、別の神器では上記の寿命・責務から選び直す。自己終了の実装には [本体の版による相違](effect.md#自己終了は本体の契約に合わせる) があるため、関数全体を無条件に雛形にしない。
+
+演出は状態の切り替わりで再生する。399のgiven/re-givenは水色の光と低めの音、400のgiven/re-givenは金色の光と高めの音で付与・更新を知らせる。移譲元の演出は399のtransferに置き、受取側の演出は400自身のイベントで再生する。継続tickや共通の解除処理には演出を置かず、常時の連続再生や装備解除・死亡時の移譲演出を避ける。SE・粒子の宛先は `@a` とし、selectorによる距離制限は付けない。
+
+試験条件は [シナリオ](../../tests/scenarios/dual-rhythm.json)、確認済みの範囲と対象コードの版は [検証記録](../verification/dual-rhythm.md) を参照する。
