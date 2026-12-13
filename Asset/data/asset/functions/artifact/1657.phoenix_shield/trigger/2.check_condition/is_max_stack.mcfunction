@@ -14,6 +14,9 @@
     function api:entity/mob/effect/get/from_id
     execute unless data storage api: Return.Effect run return fail
 
+# 削除待機中なら何もしない
+    execute if data storage api: Return.Effect{Duration:-1} run return run tag @s remove CanUsed
+
 # 現在のスタックと最大スタックを取得
     execute store result score $1A1.Stack Temporary run data get storage api: Return.Effect.Stack
     execute store result score $1A1.MaxStack Temporary run data get storage api: Return.Effect.Field.MaxStack
