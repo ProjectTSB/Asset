@@ -24,6 +24,9 @@
     #Effectを持っているなら3.mainは実行しない
     execute if data storage api: Return.Effect run tag @s remove CanUsed
 
+# Hitがついた対象がいないならキャンセル
+    execute unless entity @e[type=#lib:living_without_player,tag=Enemy,tag=A1646.Hit,tag=!Uninterferable,distance=..10] run tag @s remove CanUsed
+
 # CanUsedタグをチェックして3.main.mcfunctionを実行する
     execute if entity @s[tag=CanUsed] run function asset:artifact/1646.laser_pointer/trigger/3.main
 
