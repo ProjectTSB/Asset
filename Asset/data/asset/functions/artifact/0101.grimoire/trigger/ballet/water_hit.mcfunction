@@ -21,7 +21,8 @@
 
 # 演出
     playsound entity.player.splash player @a ~ ~ ~
-    data modify storage api: Argument.ID set value 2256
-    data modify storage api: Argument.FieldOverride.Scale set value 4f
-    execute positioned ~ ~ ~ if block ~ ~-0.5 ~ #lib:no_collision/ positioned ~ ~0.5 ~ run return run function api:object/summon
-    execute positioned ~ ~ ~ unless block ~ ~-0.5 ~ #lib:no_collision/ run function api:object/summon
+# 地面に着弾した場合は、そのブロックの上に出す
+    execute unless block ~ ~ ~ #lib:no_collision/ if block ~ ~1 ~ #lib:no_collision/ align y positioned ~ ~1 ~ run return run function asset:artifact/0101.grimoire/trigger/ballet/water_summon
+# 空中ならその場から、壁に着弾した場合は1歩手前から下を確認して出す
+    execute if block ~ ~ ~ #lib:no_collision/ run return run function asset:artifact/0101.grimoire/trigger/ballet/water_summon_check_ground
+    execute positioned ^ ^ ^-0.5 run function asset:artifact/0101.grimoire/trigger/ballet/water_summon_check_ground
