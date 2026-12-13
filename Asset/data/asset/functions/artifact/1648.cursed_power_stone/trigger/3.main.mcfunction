@@ -11,7 +11,7 @@
 
 #> private
 # @private
-    #declare score_holder $A1648.MP
+    #declare score_holder $A1648.MPRatio
     #declare tag A1648.HasDebuff
 
 # MPが0以上ならEffect427、そうでないならEffect428を付与
@@ -20,10 +20,10 @@
     function api:entity/mob/effect/get/from_id
     execute if data storage api: Return.Effect run tag @s add A1648.HasDebuff
 
-    function api:mp/get_current
-    execute store result score $A1648.MP Temporary run data get storage api: Return.CurrentMP
+    function api:entity/player/get_mp_per
+    execute store result score $A1648.MPRatio Temporary run data get storage api: Return.MPPer 100
     data modify storage api: Argument.ID set value 427
-    execute if score $A1648.MP Temporary matches 0 run data modify storage api: Argument.ID set value 428
+    execute if score $A1648.MPRatio Temporary matches ..10 run data modify storage api: Argument.ID set value 428
 
     # modifierを設定
         data modify storage api: Argument.FieldOverride.Buff.Attack set value 0.1d
@@ -45,5 +45,5 @@
     particle dust 0.8 0.4 0.8 0.7 ~ ~1 ~ 0.2 0.5 0.2 0 12
 
 # リセット
-    scoreboard players reset $A1648.MP Temporary
+    scoreboard players reset $A1648.MPRatio
     tag @s remove A1648.HasDebuff

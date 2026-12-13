@@ -6,12 +6,12 @@
 
 #> private
 # @private
-    #declare score_holder $E0427.MP
+    #declare score_holder $E0427.MPRatio
 
-# MPが0ならEffect428を付与
-    function api:mp/get_current
-    execute store result score $E0427.MP Temporary run data get storage api: Return.CurrentMP
-    execute if score $E0427.MP Temporary matches 0 run function asset:effect/0427.power_of_curse/tick/remove
+# MPが10%以下ならEffect428を付与
+    function api:entity/player/get_mp_per
+    execute store result score $E0427.MPRatio Temporary run data get storage api: Return.MPPer 100
+    execute if score $E0427.MPRatio Temporary matches ..10 run function asset:effect/0427.power_of_curse/tick/remove
 
 # リセット
-    scoreboard players reset $E0427.MP Temporary
+    scoreboard players reset $E0427.MPRatio
