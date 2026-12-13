@@ -1,51 +1,159 @@
 #> asset:artifact/1462.ice_brand_arts_spear/trigger/yari
 #
-# 神器のメイン処理部
+# 槍の演出
 #
 # @within function asset:artifact/1462.ice_brand_arts_spear/trigger/3.main
 
-#根元部分(手元付近は魔力が力強く荒ぶる)
-    execute positioned ^ ^ ^1.0 run particle minecraft:dust 0.45 0.70 0.95 1.0 ~ ~ ~ 0.02 0.02 0.02 0 3
-    execute positioned ^ ^ ^1.0 run particle minecraft:dust 0.18 0.45 0.78 1.2 ~ ~ ~ 0.20 0.20 0.20 0 10
-    execute positioned ^ ^ ^1.5 run particle minecraft:dust 0.45 0.70 0.95 1.0 ~ ~ ~ 0.02 0.02 0.02 0 3
-    execute positioned ^ ^ ^1.5 run particle minecraft:dust 0.18 0.45 0.78 1.1 ~ ~ ~ 0.18 0.18 0.18 0 10
-    execute positioned ^ ^ ^2.0 run particle minecraft:dust 0.45 0.70 0.95 0.9 ~ ~ ~ 0.02 0.02 0.02 0 3
-    execute positioned ^ ^ ^2.0 run particle minecraft:dust 0.18 0.45 0.78 1.0 ~ ~ ~ 0.16 0.16 0.16 0 10
-    execute positioned ^ ^ ^2.5 run particle minecraft:dust 0.45 0.70 0.95 0.9 ~ ~ ~ 0.02 0.02 0.02 0 3
-    execute positioned ^ ^ ^2.5 run particle minecraft:dust 0.18 0.45 0.78 1.0 ~ ~ ~ 0.14 0.14 0.14 0 10
-    execute positioned ^ ^ ^3.0 run particle minecraft:dust 0.45 0.70 0.95 0.8 ~ ~ ~ 0.02 0.02 0.02 0 3
-    execute positioned ^ ^ ^3.0 run particle minecraft:dust 0.18 0.45 0.78 0.9 ~ ~ ~ 0.12 0.12 0.12 0 8
+# 槍の線(元の2色で一直線に引く)
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^1 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^1 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^1.25 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^1.25 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^1.5 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^1.5 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^1.75 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^1.75 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^2 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^2 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^2.25 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^2.25 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^2.5 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^2.5 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^2.75 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^2.75 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^3 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^3 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^3.25 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^3.25 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^3.5 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^3.5 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^3.75 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^3.75 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^4 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^4 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^4.25 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^4.25 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^4.5 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^4.5 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^4.75 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^4.75 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^5 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^5 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^5.25 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^5.25 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^5.5 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^5.5 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^5.75 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^5.75 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^6 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^6 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^6.25 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^6.25 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^6.75 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^6.75 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^7 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^7 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^7.25 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^7.25 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^7.5 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^7.5 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^7.75 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^7.75 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^8 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^8 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^8.25 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^8.25 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^8.5 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^8.5 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^8.75 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^8.75 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^9 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^9 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^9.25 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^9.25 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^9.5 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^9.5 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^9.75 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^9.75 0 0 0 0 1 force
+    particle minecraft:dust 0.45 0.70 0.95 0.6 ^ ^ ^10 0 0 0 0 1 force
+    particle minecraft:dust 0.18 0.45 0.78 0.8 ^ ^ ^10 0 0 0 0 1 force
 
-#中間部分(拡散範囲を徐々に狭めて一本の線にしていく)
-    execute positioned ^ ^ ^3.5 run particle minecraft:dust 0.45 0.70 0.95 0.8 ~ ~ ~ 0.02 0.02 0.02 0 3
-    execute positioned ^ ^ ^3.5 run particle minecraft:dust 0.18 0.45 0.78 0.8 ~ ~ ~ 0.10 0.10 0.10 0 8
-    execute positioned ^ ^ ^4.0 run particle minecraft:dust 0.45 0.70 0.95 0.7 ~ ~ ~ 0.02 0.02 0.02 0 3
-    execute positioned ^ ^ ^4.0 run particle minecraft:dust 0.18 0.45 0.78 0.7 ~ ~ ~ 0.08 0.08 0.08 0 8
-    execute positioned ^ ^ ^4.5 run particle minecraft:dust 0.45 0.70 0.95 0.7 ~ ~ ~ 0.01 0.01 0.01 0 3
-    execute positioned ^ ^ ^4.5 run particle minecraft:dust 0.18 0.45 0.78 0.7 ~ ~ ~ 0.07 0.07 0.07 0 8
-    execute positioned ^ ^ ^5.0 run particle minecraft:dust 0.45 0.70 0.95 0.7 ~ ~ ~ 0.01 0.01 0.01 0 3
-    execute positioned ^ ^ ^5.0 run particle minecraft:dust 0.18 0.45 0.78 0.6 ~ ~ ~ 0.06 0.06 0.06 0 6
-    execute positioned ^ ^ ^5.5 run particle minecraft:dust 0.45 0.70 0.95 0.6 ~ ~ ~ 0.01 0.01 0.01 0 3
-    execute positioned ^ ^ ^5.5 run particle minecraft:dust 0.18 0.45 0.78 0.6 ~ ~ ~ 0.05 0.05 0.05 0 6
-    execute positioned ^ ^ ^6.0 run particle minecraft:dust 0.45 0.70 0.95 0.6 ~ ~ ~ 0.01 0.01 0.01 0 3
-    execute positioned ^ ^ ^6.0 run particle minecraft:dust 0.18 0.45 0.78 0.5 ~ ~ ~ 0.04 0.04 0.04 0 6
-    execute positioned ^ ^ ^6.5 run particle minecraft:dust 0.45 0.70 0.95 0.5 ~ ~ ~ 0.01 0.01 0.01 0 3
-    execute positioned ^ ^ ^6.5 run particle minecraft:dust 0.18 0.45 0.78 0.5 ~ ~ ~ 0.035 0.035 0.035 0 6
+# 白い円1つ目(小: 半径0.4, 手元から4ブロック先)
+    particle minecraft:dust 1 1 1 0.6 ^0.4 ^0 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.37 ^0.153 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.283 ^0.283 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.153 ^0.37 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0 ^0.4 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.153 ^0.37 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.283 ^0.283 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.37 ^0.153 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.4 ^0 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.37 ^-0.153 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.283 ^-0.283 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.153 ^-0.37 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0 ^-0.4 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.153 ^-0.37 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.283 ^-0.283 ^4 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.37 ^-0.153 ^4 0 0 0 0 1 force
 
-#先端部分(サイズは0.4以上をキープしつつ発生数を増やして寿命を長く見せる)
-    execute positioned ^ ^ ^7.0 run particle minecraft:dust 0.45 0.70 0.95 0.5 ~ ~ ~ 0.01 0.01 0.01 0 5
-    execute positioned ^ ^ ^7.0 run particle minecraft:dust 0.18 0.45 0.78 0.5 ~ ~ ~ 0.03 0.03 0.03 0 6
-    execute positioned ^ ^ ^7.5 run particle minecraft:dust 0.45 0.70 0.95 0.5 ~ ~ ~ 0.01 0.01 0.01 0 5
-    execute positioned ^ ^ ^7.5 run particle minecraft:dust 0.18 0.45 0.78 0.5 ~ ~ ~ 0.025 0.025 0.025 0 6
-    execute positioned ^ ^ ^8.0 run particle minecraft:dust 0.45 0.70 0.95 0.5 ~ ~ ~ 0.01 0.01 0.01 0 5
-    execute positioned ^ ^ ^8.0 run particle minecraft:dust 0.18 0.45 0.78 0.5 ~ ~ ~ 0.02 0.02 0.02 0 6
-    execute positioned ^ ^ ^8.5 run particle minecraft:dust 0.45 0.70 0.95 0.4 ~ ~ ~ 0.0 0.0 0.0 0 5
-    execute positioned ^ ^ ^8.5 run particle minecraft:dust 0.18 0.45 0.78 0.4 ~ ~ ~ 0.015 0.015 0.015 0 6
-    execute positioned ^ ^ ^9.0 run particle minecraft:dust 0.45 0.70 0.95 0.4 ~ ~ ~ 0.0 0.0 0.0 0 6
-    execute positioned ^ ^ ^9.0 run particle minecraft:dust 0.18 0.45 0.78 0.4 ~ ~ ~ 0.01 0.01 0.01 0 6
-    execute positioned ^ ^ ^9.5 run particle minecraft:dust 0.45 0.70 0.95 0.4 ~ ~ ~ 0.0 0.0 0.0 0 6
-    execute positioned ^ ^ ^9.5 run particle minecraft:dust 0.18 0.45 0.78 0.4 ~ ~ ~ 0.005 0.005 0.005 0 6
+# 白い円2つ目(中: 半径0.75, 手元から6.5ブロック先)
+    particle minecraft:dust 1 1 1 0.6 ^0.75 ^0 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.724 ^0.194 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.65 ^0.375 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.53 ^0.53 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.375 ^0.65 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.194 ^0.724 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0 ^0.75 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.194 ^0.724 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.375 ^0.65 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.53 ^0.53 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.65 ^0.375 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.724 ^0.194 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.75 ^0 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.724 ^-0.194 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.65 ^-0.375 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.53 ^-0.53 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.375 ^-0.65 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.194 ^-0.724 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0 ^-0.75 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.194 ^-0.724 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.375 ^-0.65 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.53 ^-0.53 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.65 ^-0.375 ^6.5 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.724 ^-0.194 ^6.5 0 0 0 0 1 force
 
-#最も鋭い先端部分(広がりを0にし、まとまったパーティクルを多めに配置して存在感を出す)
-    execute positioned ^ ^ ^10.0 run particle minecraft:dust 0.45 0.70 0.95 0.4 ~ ~ ~ 0.0 0.0 0.0 0 8
-    execute positioned ^ ^ ^10.0 run particle minecraft:dust 0.18 0.45 0.78 0.4 ~ ~ ~ 0.0 0.0 0.0 0 8
+# 白い円3つ目(大: 半径1.1, 手元から9ブロック先)
+    particle minecraft:dust 1 1 1 0.6 ^1.1 ^0 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^1.079 ^0.215 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^1.016 ^0.421 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.915 ^0.611 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.778 ^0.778 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.611 ^0.915 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.421 ^1.016 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.215 ^1.079 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0 ^1.1 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.215 ^1.079 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.421 ^1.016 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.611 ^0.915 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.778 ^0.778 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.915 ^0.611 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-1.016 ^0.421 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-1.079 ^0.215 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-1.1 ^0 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-1.079 ^-0.215 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-1.016 ^-0.421 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.915 ^-0.611 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.778 ^-0.778 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.611 ^-0.915 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.421 ^-1.016 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^-0.215 ^-1.079 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0 ^-1.1 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.215 ^-1.079 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.421 ^-1.016 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.611 ^-0.915 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.778 ^-0.778 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^0.915 ^-0.611 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^1.016 ^-0.421 ^9 0 0 0 0 1 force
+    particle minecraft:dust 1 1 1 0.6 ^1.079 ^-0.215 ^9 0 0 0 0 1 force
