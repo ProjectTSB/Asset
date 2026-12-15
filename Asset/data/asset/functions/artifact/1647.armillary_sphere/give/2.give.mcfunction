@@ -11,11 +11,11 @@
 # 神器のID (int) スプレッドシートの値を入れる
     data modify storage asset:artifact ID set value 1647
 # 神器のベースアイテム
-    data modify storage asset:artifact Item set value "minecraft:stick"
+    data modify storage asset:artifact Item set value "minecraft:carrot_on_a_stick"
 # 神器の名前 (TextComponentString)
     data modify storage asset:artifact Name set value '{"text": "星廻る渾天儀", "color": "#b4b4ff"}'
 # 神器の説明文 (TextComponentString[])
-    data modify storage asset:artifact Lore set value ['{"translate": "ランダムな属性の攻撃力が%s上昇するが、", "with": [{"text": "20%", "color": "green"}]}', '{"translate": "他二属性の攻撃力が%s低下する。", "with": [{"text": "10%", "color": "red"}]}', '{"translate": "MPが最大になるたびに、バフを受ける属性が"}', '{"text": "火、水、雷、火...と周期的に変化する。"}', '{"text": "巡りとは、自然の摂理。思い通りにはならないものだ。", "color": "gray"}', '{"text": "だが、星々とひとつになれるのであれば、", "color": "gray"}', '{"text": "廻りはあなたと共にあるだろう。", "color": "gray"}']
+    data modify storage asset:artifact Lore set value ['{"translate": "ホットバーに保持するとランダムな属性の攻撃力が%s上昇するが、", "with": [{"text": "20%", "color": "green"}]}', '{"translate": "他二属性の攻撃力が%s低下する。", "with": [{"text": "10%", "color": "red"}]}', '{"translate": "使用すると、バフを受ける属性が火、水、雷、火...と周期的に変化する。"}', '{"text": "MPが50%未満だと、切り替わる順が逆になる。"}', '{"text": "廻りとは、自然の摂理。思い通りにはならないものだ。", "color": "gray"}', '{"text": "だが、星々に身を委ねられるのならば、あなたは廻りとともにあるだろう。", "color": "gray"}']
 # 消費アイテム ({Item: TextComponent, Count: int, Extra?: TextComponent}) (オプション)
     # data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"item.minecraft.stick"}'
     # data modify storage asset:artifact ConsumeItem.Count set value 1
@@ -23,9 +23,9 @@
 # 使用回数 (int) (オプション)
     # data modify storage asset:artifact RemainingCount set value
 # 神器を発動できるスロット (string) Wikiを参照
-    data modify storage asset:artifact Slot set value "hotbar"
+    data modify storage asset:artifact Slot set value "mainhand"
 # 神器のトリガー (string) Wikiを参照
-    data modify storage asset:artifact Trigger set value "passive"
+    data modify storage asset:artifact Trigger set value "onClick"
 # 効果が重複可能か否か (boolean) (オプション)
     data modify storage asset:artifact EnableDuplication set value false
 # 神器の発動条件 (TextComponentString) (オプション)
@@ -49,7 +49,7 @@
 # MP回復量 (int)
     # data modify storage asset:artifact MPHealWhenHit set value
 # 神器のクールダウン (int) (オプション)
-    # data modify storage asset:artifact LocalCooldown set value
+    data modify storage asset:artifact LocalCooldown set value 600
 # 種別クールダウン ({Type: string, Duration: int}) (オプション)
     # data modify storage asset:artifact TypeCooldown.Type set value
     # data modify storage asset:artifact TypeCooldown.Duration set value

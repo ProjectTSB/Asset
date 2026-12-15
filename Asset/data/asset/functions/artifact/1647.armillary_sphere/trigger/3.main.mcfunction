@@ -8,11 +8,6 @@
     function asset:artifact/common/use/hotbar
 
 # ここから先は神器側の効果の処理を書く
-# Effect426付与
-    data modify storage api: Argument.ID set value 426
-    function api:entity/mob/effect/give
-    function api:entity/mob/effect/reset
-
 # 最初のバフはランダム
     execute store result storage api: Argument.ID int 1 run random value 422..424
     function api:entity/mob/effect/give

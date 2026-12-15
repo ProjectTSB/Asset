@@ -19,9 +19,5 @@
     function api:entity/mob/effect/remove/from_id
     function api:entity/mob/effect/reset
 
-    data modify storage api: Argument.ID set value 426
-    function api:entity/mob/effect/remove/from_id
-    function api:entity/mob/effect/reset
-
 # 装備中タグを解除
     tag @s remove A1647.Equipping
