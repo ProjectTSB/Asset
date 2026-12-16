@@ -8,12 +8,12 @@
 
 # 与ダメージ
     data modify storage api: Argument.UUID set from storage asset:context this.UUID
-    data modify storage api: Argument.Amount set from storage asset:context this.AttackAmount
+    data modify storage api: Argument.Amount set from storage asset:context this.Attack
     data modify storage api: Argument.Operation set value "multiply"
     function api:modifier/attack/base/add
 
 # 被回復量
     data modify storage api: Argument.UUID set from storage asset:context this.UUID
-    data modify storage api: Argument.Amount set from storage asset:context this.ReceiveHealAmount
+    data modify storage api: Argument.Amount set from storage asset:context this.ReceiveHeal
     data modify storage api: Argument.Operation set value "multiply"
     function api:modifier/receive_heal/add

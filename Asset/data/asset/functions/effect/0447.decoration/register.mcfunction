@@ -37,5 +37,5 @@
 
 # フィールド
     data modify storage asset:effect Field.UUID set value [I;1,3,447,0]
-    data modify storage asset:effect Field.AttackAmount set value 0.1d
-    data modify storage asset:effect Field.ReceiveHealAmount set value 0.1d
+    data modify storage asset:effect Field.Attack set value 0.1d
+    data modify storage asset:effect Field.ReceiveHeal set value 0.1d
