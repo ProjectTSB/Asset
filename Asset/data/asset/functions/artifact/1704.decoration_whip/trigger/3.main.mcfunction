@@ -13,4 +13,4 @@
     execute as @p[gamemode=!spectator,tag=!this,distance=..10] at @s run return run function asset:artifact/1704.decoration_whip/trigger/buff
 
 # いない場合、自身を回復
-    function asset:artifact/1704.decoration_whip/trigger/heal
+    function asset:artifact/1704.decoration_whip/trigger/self_heal
