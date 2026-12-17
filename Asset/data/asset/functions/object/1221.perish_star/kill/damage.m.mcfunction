@@ -4,11 +4,6 @@
 #
 # @within function asset:object/1221.perish_star/kill/
 
-#> Private
-# @private
-    #declare score_holder $UserID
-    #declare score_holder $HasOwner
-
 # 補正してダメージを与える
     data modify storage api: Argument.Damage set from storage asset:context this.Damage
     data modify storage api: Argument.AttackType set value "Physical"
