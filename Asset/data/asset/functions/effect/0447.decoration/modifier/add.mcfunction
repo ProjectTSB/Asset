@@ -2,9 +2,7 @@
 #
 # 与ダメージと被回復量の補正を適用する
 #
-# @within function
-#   asset:effect/0447.decoration/given/
-#   asset:effect/0447.decoration/re-given/
+# @within function asset:effect/0447.decoration/given/
 
 # 与ダメージ
     data modify storage api: Argument.UUID set from storage asset:context this.UUID
