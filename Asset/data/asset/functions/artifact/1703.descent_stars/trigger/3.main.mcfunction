@@ -11,9 +11,9 @@
 # 演出
     playsound block.amethyst_block.hit player @a ~ ~ ~ 1 1.4
 
-# バフを1層加え、効果時間を10秒に戻す
+# バフを獲得
     data modify storage api: Argument.ID set value 444
     data modify storage api: Argument.Stack set value 1
-    data modify storage api: Argument.Duration set value 200
+    data modify storage api: Argument.Duration set value 400
     function api:entity/mob/effect/give
     function api:entity/mob/effect/reset
