@@ -17,8 +17,18 @@
     execute store result score $O1188.UserID Temporary run data get storage asset:context this.UserID
 
     execute as @a if score @s UserID = $O1188.UserID Temporary run function api:damage/modifier
-    execute as @e[type=#lib:living_without_player,tag=Enemy.Boss,distance=..2] run function api:damage/
+
+    #半径2、高さ6の円柱の天使にダメージ
+    data modify storage lib: Argument.BoundingCylinder.Radius set value 2
+    data modify storage lib: Argument.BoundingCylinder.Height set value 6
+    data modify storage lib: Argument.BoundingCylinder.Selector set value "@e[type=#lib:living_without_player,tag=Enemy.Boss,distance=..2]"
+    execute positioned ~ ~-3 ~ run function lib:bounding_cylinder/
+
+    execute as @e[type=#lib:living_without_player,tag=Enemy.Boss,tag=BoundingCylinder,distance=..8] run function api:damage/
+
+    #リセット
     function api:damage/reset
+    tag @e[type=#lib:living_without_player,tag=Enemy.Boss,tag=BoundingCylinder,distance=..8] remove BoundingCylinder
 
 # 演出
     particle flash ~ ~ ~ 0 0 0 1 1
