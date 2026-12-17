@@ -1,5 +1,7 @@
 {
     "values": [
+        "asset:effect/0437.phoenix_shield/_/register",
+        "asset:effect/0433.coreflame/_/register",
         "asset:effect/0394.charge_of_volt_rave/_/register",
         "asset:effect/0369.elevage/_/register",
         "asset:effect/0405.predation_of_tree/_/register",
