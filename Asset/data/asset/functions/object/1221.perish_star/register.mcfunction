@@ -15,7 +15,7 @@
 # ID (int)
     data modify storage asset:object ID set value 1221
 # フィールド(オプション)
-    # 1tickに進むステップ数 (1ステップ0.5m、1.5m/tick)
+    # 1tickに進むステップ数 (1ステップ0.5m、1m/tick)
         data modify storage asset:object Field.Speed set value 2
     # 最大ステップ数 (40m)
         data modify storage asset:object Field.Range set value 80
