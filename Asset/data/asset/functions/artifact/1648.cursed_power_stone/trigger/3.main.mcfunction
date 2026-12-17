@@ -21,9 +21,9 @@
     execute if data storage api: Return.Effect run tag @s add A1648.HasDebuff
 
     function api:entity/player/get_mp_per
-    execute store result score $A1648.MPRatio Temporary run data get storage api: Return.MPPer 100
+    execute store result score $A1648.MPRatio Temporary run data get storage api: Return.MPPer 1000
     data modify storage api: Argument.ID set value 427
-    execute if score $A1648.MPRatio Temporary matches ..10 run data modify storage api: Argument.ID set value 428
+    execute if score $A1648.MPRatio Temporary matches ..100 run data modify storage api: Argument.ID set value 428
 
     # modifierを設定
         data modify storage api: Argument.FieldOverride.Buff.Attack set value 0.1d
