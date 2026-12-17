@@ -11,7 +11,7 @@
 
     #MPRatio
     function api:entity/player/get_mp_per
-    execute store result score $A1638.MPRatio Temporary run data get storage api: Return.MPPer 100
+    execute store result score $A1638.MPRatio Temporary run data get storage api: Return.MPPer 1000
 
     #abs(50 - MPRatio) * 3を計算して200から減算
     function asset:artifact/1638.tome_of_median/trigger/calc
