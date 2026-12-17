@@ -18,7 +18,7 @@
     data modify storage asset:object ID set value 1188
 # フィールド(オプション)
     data modify storage asset:object Field.Damage set value -1
-    data modify storage asset:object Field.DamageType set value ""
+    data modify storage asset:object Field.AttackType set value ""
     data modify storage asset:object Field.ElementType set value ""
     data modify storage asset:object Field.Interval set value -1
     data modify storage asset:object Field.UserID set value -1
