@@ -4,13 +4,13 @@
 #
 # @within function asset:artifact/1647.armillary_sphere/use/3.main
 
-# 422(火属性)の場合は423(雷属性)を付与
+# 422(火属性)の場合は424(雷属性)を付与
     execute if data storage api: Return.EffectList[{ID:422}] run data modify storage api: Argument.ID set value 424
 
-# 423(水属性)の場合は424(火属性)を付与
+# 423(水属性)の場合は422(火属性)を付与
     execute if data storage api: Return.EffectList[{ID:423}] run data modify storage api: Argument.ID set value 422
 
-# 424(雷属性)の場合は422(水属性)を付与
+# 424(雷属性)の場合は423(水属性)を付与
     execute if data storage api: Return.EffectList[{ID:424}] run data modify storage api: Argument.ID set value 423
 
 # バフ変更があった場合のみ付与
