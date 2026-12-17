@@ -4,6 +4,16 @@
 #
 # @within function asset:artifact/1647.armillary_sphere/trigger/1.trigger
 
+#> private
+# @private
+    #declare score_holder $A1647.Count
+
+# 既に同神器を装備しているなら全てスキップ
+    execute store result score $A1647.Count Temporary if data storage asset:context New.Items.hotbar[{tag:{TSB:{ID:1647}}}]
+    execute if score $A1647.Count Temporary matches 2.. run return run scoreboard players reset $A1647.Count
+    #リセット
+    scoreboard players reset $A1647.Count
+
 # ID指定する
     data modify storage asset:artifact TargetID set value 1647
 # 神器の基本的な条件の確認を行うfunction、成功している場合CanUsedタグが付く
