@@ -13,6 +13,10 @@
 # 地上にいるときは獲得しない
     function api:data_get/on_ground
     execute if data storage api: {OnGround:1b} run return fail
+# 同じtickのスニークで星を消費した (Effect 444 が削除予約中の) ときは獲得しない
+    data modify storage api: Argument.ID set value 444
+    function api:entity/mob/effect/get/from_id
+    execute if data storage api: Return.Effect{Duration:-1} run return fail
 
 # ID指定する
     data modify storage asset:artifact TargetID set value 1703
