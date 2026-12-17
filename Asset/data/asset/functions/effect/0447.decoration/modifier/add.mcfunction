@@ -1,10 +1,10 @@
 #> asset:effect/0447.decoration/modifier/add
 #
-# 与ダメージと被回復量の補正を適用する
+# 補正を追加する
 #
 # @within function asset:effect/0447.decoration/given/
 
-# 与ダメージ
+# 攻撃
     data modify storage api: Argument.UUID set from storage asset:context this.UUID
     data modify storage api: Argument.Amount set from storage asset:context this.Attack
     data modify storage api: Argument.Operation set value "multiply"

@@ -1,6 +1,6 @@
 #> asset:effect/0447.decoration/modifier/remove
 #
-# 与ダメージと被回復量の補正を解除する
+# 補正を削除する
 #
 # @within function
 #   asset:effect/0447.decoration/end/
