@@ -15,7 +15,7 @@
 # 神器の名前 (TextComponentString)
     data modify storage asset:artifact Name set value '[{"text":"デ","color":"#ffb5c4"},{"text":"コ","color":"#ffbbc6"},{"text":"レ","color":"#ffc1c9"},{"text":"ー","color":"#ffc8cb"},{"text":"シ","color":"#ffcecd"},{"text":"ョ","color":"#ffd4d0"},{"text":"ン","color":"#ffdad2"},{"text":"・","color":"#ffe0d5"},{"text":"ホ","color":"#ffe6d7"},{"text":"イ","color":"#ffedd9"},{"text":"ッ","color":"#fff3dc"},{"text":"プ","color":"#fff9de"}]'
 # 神器の説明文 (TextComponentString[])
-    data modify storage asset:artifact Lore set value ['{"translate":"-%1$s自身を除く周囲10mの最も近い1名の体力を20回復し","with":[{"text":"\\u0002","font":"space"}]}','{"translate":"%1$s%2$s、%3$sを15秒間付与する","with":[{"text":"\\u0008","font":"space"},{"text":"攻撃+10%","color":"green"},{"text":"被回復量+10%","color":"green"}]}','{"translate":"-%1$s回復対象がいない場合、代わりに自身の体力を40回復する","with":[{"text":"\\u0002","font":"space"}]}']
+    data modify storage asset:artifact Lore set value ['{"translate":"-%1$s自身を除く周囲10mの最も近い1名の体力を20回復し","with":[{"text":"\\u0002","font":"space"}]}','{"translate":"%1$s%2$s、%3$sを15秒間付与する","with":[{"text":"\\u0008","font":"space"},{"text":"攻撃+10%","color":"green"},{"text":"被回復量+10%","color":"green"}]}','{"translate":"-%1$s回復対象がいない場合、代わりに自身の体力を40回復する","with":[{"text":"\\u0002","font":"space"}]}','{"text":"ふんわり泡立てたホイップクリーム","color":"gray"}','{"text":"ほんのりイチゴ味","color":"gray"}']
 # 消費アイテム ({Item: TextComponent, Count: int, Extra?: TextComponent}) (オプション)
     # data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"item.minecraft.stick"}'
     # data modify storage asset:artifact ConsumeItem.Count set value 1
