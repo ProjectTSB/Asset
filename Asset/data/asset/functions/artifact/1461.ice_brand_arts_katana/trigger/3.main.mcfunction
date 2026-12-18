@@ -16,11 +16,11 @@
     function asset:artifact/common/use/mainhand
 
 # ターゲット指定
-    tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..5.5] add ICE_Hit
-    execute as @e[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..5.5] positioned ^ ^ ^-100 run tag @s[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..100] remove ICE_Hit
+    tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..5.5] add 1461.Hit
+    execute as @e[type=#lib:living_without_player,tag=1461.Hit,tag=!Uninterferable,distance=..5.5] positioned ^ ^ ^-100 run tag @s[type=#lib:living_without_player,tag=1461.Hit,tag=!Uninterferable,distance=..100] remove 1461.Hit
 
 # 攻撃時演出
-    execute at @e[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..5.5] run particle block ice ~ ~ ~ 1 1 1 0 100
+    execute at @e[type=#lib:living_without_player,tag=1461.Hit,tag=!Uninterferable,distance=..5.5] run particle block ice ~ ~ ~ 1 1 1 0 100
     playsound block.glass.break player @a ~ ~ ~ 0.7 1.2
     playsound item.trident.throw player @a ~ ~ ~ 1 1
     data modify storage api: Argument.ID set value 2001
@@ -58,10 +58,10 @@
 # 補正functionを実行
     function api:damage/modifier
 # 実行(攻撃対象にダメージ)
-    execute as @e[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..5.5] run function api:damage/
+    execute as @e[type=#lib:living_without_player,tag=1461.Hit,tag=!Uninterferable,distance=..5.5] run function api:damage/
 # リセット
     function api:damage/reset
-    tag @e[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..5.5] remove ICE_Hit
+    tag @e[type=#lib:living_without_player,tag=1461.Hit,tag=!Uninterferable,distance=..5.5] remove 1461.Hit
 # スコアリセット
     scoreboard players reset $NowTime Temporary
     scoreboard players reset $UseTime Temporary

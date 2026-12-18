@@ -6,4 +6,4 @@
 
 #> 定義類はここに
 # @within function asset:object/1161.ice_brand_arts/**
-    #declare tag W9.Land
+    #declare tag 1161.Land

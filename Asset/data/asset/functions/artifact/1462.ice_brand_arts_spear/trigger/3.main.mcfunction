@@ -6,32 +6,30 @@
 
 #> Private
 # @private
-    #declare tag ICE_Hit
     #declare score_holder $UseTime
     #declare score_holder $NowTime
     #declare score_holder $value
     #declare score_holder $MaxDamageBaf
     #declare score_holder $BaseDamage
 
-
 # 基本的な使用時の処理(MP消費や使用回数の処理など)を行う
     function asset:artifact/common/use/mainhand
 
 # ターゲット指定
-    execute at @s positioned ^ ^ ^1 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add ICE_Hit
-    execute at @s positioned ^ ^ ^2 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add ICE_Hit
-    execute at @s positioned ^ ^ ^3 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add ICE_Hit
-    execute at @s positioned ^ ^ ^4 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add ICE_Hit
-    execute at @s positioned ^ ^ ^5 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add ICE_Hit
-    execute at @s positioned ^ ^ ^6 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add ICE_Hit
-    execute at @s positioned ^ ^ ^7 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add ICE_Hit
-    execute at @s positioned ^ ^ ^8 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add ICE_Hit
-    execute at @s positioned ^ ^ ^9 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add ICE_Hit
-    execute at @s positioned ^ ^ ^10 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add ICE_Hit
+    execute at @s positioned ^ ^ ^1 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add 1462.Hit
+    execute at @s positioned ^ ^ ^2 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add 1462.Hit
+    execute at @s positioned ^ ^ ^3 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add 1462.Hit
+    execute at @s positioned ^ ^ ^4 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add 1462.Hit
+    execute at @s positioned ^ ^ ^5 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add 1462.Hit
+    execute at @s positioned ^ ^ ^6 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add 1462.Hit
+    execute at @s positioned ^ ^ ^7 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add 1462.Hit
+    execute at @s positioned ^ ^ ^8 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add 1462.Hit
+    execute at @s positioned ^ ^ ^9 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add 1462.Hit
+    execute at @s positioned ^ ^ ^10 run tag @e[type=#lib:living_without_player,tag=!Uninterferable,distance=..2] add 1462.Hit
 
 # 攻撃時演出
-    execute at @e[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..12.5] run particle block ice ~ ~ ~ 1 1 1 0 100
-    execute at @e[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..12.5] rotated as @s run function asset:artifact/1462.ice_brand_arts_spear/trigger/hit_ring
+    execute at @e[type=#lib:living_without_player,tag=1462.Hit,tag=!Uninterferable,distance=..12.5] run particle block ice ~ ~ ~ 1 1 1 0 100
+    execute at @e[type=#lib:living_without_player,tag=1462.Hit,tag=!Uninterferable,distance=..12.5] rotated as @s run function asset:artifact/1462.ice_brand_arts_spear/trigger/hit_ring
     playsound block.glass.break player @a ~ ~ ~ 0.7 1.2
     playsound item.trident.riptide_1 player @a ~ ~ ~ 0.4 1.4
     playsound item.trident.throw player @a ~ ~ ~ 1 1
@@ -67,10 +65,10 @@
 # 補正functionを実行
     function api:damage/modifier
 # 実行(攻撃対象にダメージ)
-    execute as @e[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..12.5] run function api:damage/
+    execute as @e[type=#lib:living_without_player,tag=1462.Hit,tag=!Uninterferable,distance=..12.5] run function api:damage/
 # リセット
     function api:damage/reset
-    tag @e[type=#lib:living_without_player,tag=ICE_Hit,tag=!Uninterferable,distance=..12.5] remove ICE_Hit
+    tag @e[type=#lib:living_without_player,tag=1462.Hit,tag=!Uninterferable,distance=..12.5] remove 1462.Hit
 
 # スコアリセット
     scoreboard players reset $NowTime Temporary
