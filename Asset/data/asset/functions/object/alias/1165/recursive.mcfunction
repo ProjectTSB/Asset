@@ -1,4 +1,4 @@
-#> asset:object/alias/1165recursive
+#> asset:object/alias/1165/recursive
 #
 # メソッド処理のエイリアス
 #

@@ -15,7 +15,7 @@
 # 神器の名前 (TextComponentString)
     data modify storage asset:artifact Name set value '{"text":"しゃぼんリング","color":"#40CCFF"}'
 # 神器の説明文 (TextComponentString[])
-    data modify storage asset:artifact Lore set value ['[{"text":"正面に5つのしゃぼん玉を生み出す","color":"white"}]','[{"text":"しゃぼん玉はゆっくりと敵を追尾し、","color":"white"}]','[{"text":"生成後しばらくの間、壁に跳ね返る","color":"white"}]']
+    data modify storage asset:artifact Lore set value ['[{"text":"正面に5つのしゃぼん玉を生み出す","color":"white"}]','[{"text":"しゃぼん玉はゆっくりと敵を追尾し、","color":"white"}]','[{"text":"壁に当たると跳ね返る","color":"white"}]']
 # 消費アイテム ({Item: TextComponent, Count: int, Extra?: TextComponent}) (オプション)
     # data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"item.minecraft.stick"}'
     # data modify storage asset:artifact ConsumeItem.Count set value 1
@@ -29,7 +29,7 @@
 # 神器の発動条件 (TextComponentString) (オプション)
     # data modify storage asset:artifact Condition set value
 # 攻撃に関する情報 -Damage量 (literal[]/literal) Wikiを参照 (オプション)
-    data modify storage asset:artifact AttackInfo.Damage set value [150x5]
+    data modify storage asset:artifact AttackInfo.Damage set value [170x5]
 # 攻撃に関する情報 -攻撃タイプ (string[]) Wikiを参照 (オプション)
     data modify storage asset:artifact AttackInfo.AttackType set value [Magic]
 # 攻撃に関する情報 -攻撃属性 (string[]) Wikiを参照 (オプション)
