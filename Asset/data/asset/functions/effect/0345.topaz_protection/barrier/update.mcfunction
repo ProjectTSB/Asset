@@ -11,13 +11,6 @@
     #declare score_holder $E345.MaxBarrier
     #declare score_holder $E345.CurrentBarrier
 
-#> バリアの増減量（100倍）
-# @within function
-#   asset:effect/0345.topaz_protection/re-given/
-#   asset:effect/0345.topaz_protection/tick/reduce_barrier
-#   asset:effect/0345.topaz_protection/barrier/update
-    #declare score_holder $E345.Fluc
-
 # バリア量取得
     data modify storage api: Argument.UUID set from storage asset:context this.UUID
     function api:entity/player/absorption/get
