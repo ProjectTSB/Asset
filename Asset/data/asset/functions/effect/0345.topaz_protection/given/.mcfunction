@@ -4,6 +4,8 @@
 #
 # @within function asset:effect/0345.topaz_protection/_/given
 
-# バリア付与
+# 初期化
     function asset:effect/0345.topaz_protection/init/
+
+# バリア付与
     function asset:effect/0345.topaz_protection/barrier/add
