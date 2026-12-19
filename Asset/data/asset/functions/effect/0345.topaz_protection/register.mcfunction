@@ -39,4 +39,4 @@
     data modify storage asset:effect Field.UUID set value [I;1,3,345,0]
     data modify storage asset:effect Field.ReduceInterval.Max set value 40
     data modify storage asset:effect Field.ReduceInterval._ set value 0
-    data modify storage asset:effect Field.ReduceAmount set value -10
+    data modify storage asset:effect Field.ReduceAmount set value -1
