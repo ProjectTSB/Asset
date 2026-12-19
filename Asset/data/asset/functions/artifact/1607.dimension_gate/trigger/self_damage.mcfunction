@@ -5,7 +5,7 @@
 # @within function asset:artifact/1607.dimension_gate/trigger/3.main
 
 # 演出
-    playsound tsb_sounds: player @a ~ ~ ~ 1 0.8
+    playsound tsb_sounds:electric1 player @a ~ ~ ~ 1 0.8
     playsound tsb_sounds:electric1 player @a ~ ~ ~ 1 1.8
 
 # ダメージ
