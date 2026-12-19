@@ -22,7 +22,7 @@
     # 何tickに一度バリアが減少するか
         data modify storage api: Argument.FieldOverride.ReduceInterval.Max set value 40
     # 時間経過によるバリア減少量
-        data modify storage api: Argument.FieldOverride.ReduceAmount set value 1
+        data modify storage api: Argument.FieldOverride.ReduceAmount set value -1
 
     # 付与
         data modify storage api: Argument.ID set value 345
