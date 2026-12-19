@@ -1,5 +1,7 @@
 {
     "values": [
+        "asset:effect/0445.descent_dive/_/register",
+        "asset:effect/0444.with_stars/_/register",
         "asset:effect/0378.bubble_shoot/_/register",
         "asset:effect/0447.decoration/_/register",
         "asset:effect/0437.phoenix_shield/_/register",
