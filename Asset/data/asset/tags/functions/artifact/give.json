@@ -1,5 +1,8 @@
 {
     "values": [
+        "asset:artifact/1556.bubble_spreader/give/1.trigger",
+        "asset:artifact/1704.decoration_whip/give/1.trigger",
+        "asset:artifact/1657.phoenix_shield/give/1.trigger",
         "asset:artifact/1619.volt_rave/give/1.trigger",
         "asset:artifact/1361.unicorn_horn/give/1.trigger",
         "asset:artifact/1675.fire_extinguisher/give/1.trigger",

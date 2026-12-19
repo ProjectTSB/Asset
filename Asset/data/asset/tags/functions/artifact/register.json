@@ -1,5 +1,7 @@
 {
     "values": [
+        "asset:artifact/1556.bubble_spreader/register",
+        "asset:artifact/1704.decoration_whip/register",
         "asset:artifact/1619.volt_rave/register",
         "asset:artifact/1361.unicorn_horn/register",
         "asset:artifact/1675.fire_extinguisher/register",
