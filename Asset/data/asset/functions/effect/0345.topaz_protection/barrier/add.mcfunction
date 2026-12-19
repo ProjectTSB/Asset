@@ -3,9 +3,8 @@
 #
 #
 # @within function
-#   asset:effect/0345.topaz_protection/barrier/update.m
+#   asset:effect/0345.topaz_protection/barrier/update
 #   asset:effect/0345.topaz_protection/given/
-#   asset:effect/0345.topaz_protection/re-given/
 
 # バリア設定
     data modify storage api: Argument.Amount set from storage asset:context this.Barrier

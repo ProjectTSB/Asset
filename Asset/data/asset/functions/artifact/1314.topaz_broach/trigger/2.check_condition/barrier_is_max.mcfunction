@@ -6,18 +6,18 @@
 
 #> Private
 # @private
-    #declare score_holder $MaxBarrier
-    #declare score_holder $CurrentBarrier
+    #declare score_holder $A1314.MaxBarrier
+    #declare score_holder $A1314.CurrentBarrier
 
 # 被ダメージを反映したトパーズの護りの残量を取得
     data modify storage api: Argument.UUID set from storage api: Return.Effect.Field.UUID
     function api:entity/player/absorption/get
-    execute store result score $MaxBarrier Temporary run data get storage api: Return.Effect.Field.MaxBarrier 100
-    execute store result score $CurrentBarrier Temporary run data get storage api: Return.Absorption.Amount 100
+    execute store result score $A1314.MaxBarrier Temporary run data get storage api: Return.Effect.Field.MaxBarrier 100
+    execute store result score $A1314.CurrentBarrier Temporary run data get storage api: Return.Absorption.Amount 100
 
 # バリアが最大値に達していれば発動を止める
-    execute if score $MaxBarrier Temporary <= $CurrentBarrier Temporary run tag @s remove CanUsed
+    execute if score $A1314.MaxBarrier Temporary <= $A1314.CurrentBarrier Temporary run tag @s remove CanUsed
 
 # リセット
-    scoreboard players reset $MaxBarrier Temporary
-    scoreboard players reset $CurrentBarrier Temporary
+    scoreboard players reset $A1314.MaxBarrier
+    scoreboard players reset $A1314.CurrentBarrier

@@ -3,9 +3,8 @@
 #
 #
 # @within function
-#   asset:effect/0345.topaz_protection/barrier/update.m
+#   asset:effect/0345.topaz_protection/barrier/update
 #   asset:effect/0345.topaz_protection/end/
-#   asset:effect/0345.topaz_protection/re-given/
 #   asset:effect/0345.topaz_protection/remove/
 
 # バリア削除
