@@ -1,4 +1,4 @@
-#> asset:artifact/1647.armillary_sphere/trigger/reset
+#> asset:artifact/1647.armillary_sphere/dis_equip/reset
 #
 #
 #
