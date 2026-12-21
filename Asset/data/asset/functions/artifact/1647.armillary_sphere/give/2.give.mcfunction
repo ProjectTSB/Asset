@@ -15,7 +15,7 @@
 # 神器の名前 (TextComponentString)
     data modify storage asset:artifact Name set value '{"text": "星廻る渾天儀", "color": "#b4b4ff"}'
 # 神器の説明文 (TextComponentString[])
-    data modify storage asset:artifact Lore set value ['{"translate": "ランダムな属性の攻撃力が%s上昇するが、", "with": [{"text": "20%", "color": "green"}]}', '{"translate": "他二属性の攻撃力が%s低下する。", "with": [{"text": "10%", "color": "red"}]}', '{"translate": "30秒ごとにバフを受ける属性が火、水、雷、火...と周期的に変化する。"}', '{"text": "MPが50%未満だと、切り替わる順が逆になる。"}', '{"text": "廻りとは、自然の摂理。思い通りにはならないものだ。", "color": "gray"}', '{"text": "星々にその身を委ねられる者にだけ、力を貸すだろう。", "color": "gray"}']
+    data modify storage asset:artifact Lore set value ['{"translate": "ランダムな属性の攻撃力が%s上昇するが、", "with": [{"text": "20%", "color": "green"}]}', '{"translate": "他二属性の攻撃力が%s低下する。", "with": [{"text": "10%", "color": "red"}]}', '{"translate": "30秒ごとにバフを受ける属性が火、水、雷、火...と周期的に変化する。"}', '{"text": "MPが50%未満だと、切り替わる順が逆になる。"}', '{"text": "廻りとは、自然の摂理。思い通りにはならないものだ。", "color": "gray"}', '{"text": "星々に己が身を委ねられる者にだけ、力を貸すだろう。", "color": "gray"}']
 # 消費アイテム ({Item: TextComponent, Count: int, Extra?: TextComponent}) (オプション)
     # data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"item.minecraft.stick"}'
     # data modify storage asset:artifact ConsumeItem.Count set value 1
