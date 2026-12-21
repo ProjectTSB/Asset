@@ -1,4 +1,4 @@
-#> asset:artifact/1647.armillary_sphere/trigger/_index.d
+#> asset:artifact/1647.armillary_sphere/tick/_index.d
 # @private
 
 #> tag

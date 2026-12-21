@@ -10,11 +10,5 @@
     data modify storage asset:artifact DisabledCheckFlag set value {CDMessage:true}
     function asset:artifact/common/check_condition/hotbar
 
-# Effect 422-424があるならキャンセル
-    function api:entity/mob/effect/get/all
-    execute if data storage api: Return.EffectList[{ID:422}] run tag @s remove CanUsed
-    execute if data storage api: Return.EffectList[{ID:423}] run tag @s remove CanUsed
-    execute if data storage api: Return.EffectList[{ID:424}] run tag @s remove CanUsed
-
 # CanUsedタグをチェックして3.main.mcfunctionを実行する
     execute if entity @s[tag=CanUsed] run function asset:artifact/1647.armillary_sphere/tick/3.main

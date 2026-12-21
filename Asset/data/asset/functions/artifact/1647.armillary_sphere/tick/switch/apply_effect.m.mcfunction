@@ -1,10 +1,10 @@
-#> asset:artifact/1647.armillary_sphere/use/switch/apply_effect.m
+#> asset:artifact/1647.armillary_sphere/tick/switch/apply_effect.m
 #
 #
 #
 # @within
-#   function asset:artifact/1647.armillary_sphere/use/switch/next
-#   function asset:artifact/1647.armillary_sphere/use/switch/prev
+#   function asset:artifact/1647.armillary_sphere/tick/switch/next
+#   function asset:artifact/1647.armillary_sphere/tick/switch/prev
 
 # Effectをクリアしてから賦与
     data modify storage api: Argument.ID set value 422

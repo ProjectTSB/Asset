@@ -4,7 +4,16 @@
 #
 # @within function asset:artifact/1647.armillary_sphere/tick/2.check_condition
 
-# Effectを付け直す
+# 基本的な使用時の処理(MP消費や使用回数の処理など)を行う
+    function asset:artifact/common/use/hotbar
+
+# Effect 422-424があるならバフ切り替え
+    function api:entity/mob/effect/get/all
+    execute if data storage api: Return.EffectList[{ID:422}] run return run function asset:artifact/1647.armillary_sphere/tick/switch/
+    execute if data storage api: Return.EffectList[{ID:423}] run return run function asset:artifact/1647.armillary_sphere/tick/switch/
+    execute if data storage api: Return.EffectList[{ID:424}] run return run function asset:artifact/1647.armillary_sphere/tick/switch/
+
+# Effectがないなら(再)付与
     execute store result storage api: Argument.ID int 1 run random value 422..424
     function api:entity/mob/effect/give
     function api:entity/mob/effect/reset

@@ -3,7 +3,6 @@
 #
 #
 # @within
-#   function asset:artifact/1647.armillary_sphere/trigger/2.check_condition
 #   function asset:artifact/1647.armillary_sphere/dis_equip/3.main
 
 # 関連Effect全削除
