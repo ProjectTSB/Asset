@@ -2,7 +2,10 @@
 #
 #
 #
-# @within function asset:effect/0345.topaz_protection/barrier/add
+# @within function
+#   asset:effect/0345.topaz_protection/barrier/add
+#   asset:effect/0345.topaz_protection/barrier/update
+#   lib:score_to_health_wrapper/core/absorb_damage/call_wiped_callback.m
 
 # このエフェクトを解除
     data modify storage api: Argument.ID set value 345
