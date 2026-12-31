@@ -18,8 +18,8 @@
     data modify storage api: Argument.AttackType set value "Physical"
     data modify storage api: Argument.ElementType set value "Thunder"
     data modify storage api: Argument.FixedDamage set value true
-    data modify storage api: Argument.DeathMessage set value ['[{"translate": "%1$sは過充電でショートした","with":[{"selector":"@s"}]}]']
-    data modify storage api: Argument.DeathMessage set value ['[{"translate": "%1$sは説明書を読まなかった","with":[{"selector":"@s"}]}]']
+    data modify storage api: Argument.DeathMessage append value '[{"translate": "%1$sは過充電でショートした","with":[{"selector":"@s"}]}]'
+    data modify storage api: Argument.DeathMessage append value '[{"translate": "%1$sは説明書を読まなかった","with":[{"selector":"@s"}]}]'
     function api:damage/modifier
     function api:damage/
     function api:damage/reset
