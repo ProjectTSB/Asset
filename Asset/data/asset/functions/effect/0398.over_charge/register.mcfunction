@@ -38,4 +38,4 @@
 # フィールド
     data modify storage asset:effect Field.UUID set value [I;1,3,398,0]
     data modify storage asset:effect Field.Modifier set value 0.15d
-    data modify storage asset:effect Field.Damage set value 40
+    data modify storage asset:effect Field.SelfDamage set value 40
