@@ -13,5 +13,5 @@
 
 # 残りDurationが一定以下なら音を鳴らす
     execute store result score $E398.Duration Temporary run data get storage asset:context Duration
-    execute if score $E398.Duration Temporary matches ..60 anchored eyes positioned ^ ^ ^0.5 run playsound minecraft:block.note_block.bit player @a ~ ~ ~ 0.5 1.5
+    execute if score $E398.Duration Temporary matches ..60 anchored eyes positioned ^ ^ ^0.5 run playsound minecraft:block.note_block.bit player @a ~ ~ ~ 0.55 1.5
     scoreboard players reset $E398.Duration
