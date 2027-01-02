@@ -6,7 +6,7 @@
 
 # 演出
     particle explosion ~ ~1.2 ~ 0.3 0.3 0.3 0 2 normal @a
-    particle smoke ~ ~1.2 ~ 1 1 1 0.5 60 normal @a
+    particle large_smoke ~ ~1.2 ~ 1 1 1 0.5 60 normal @a
     particle dust 0.302 0.227 1 1 ~ ~1.2 ~ 0.5 0.5 0.5 0 40 normal @a
     execute anchored eyes positioned ^ ^ ^0.5 run playsound entity.generic.explode player @a ~ ~ ~ 0.7 1.4
 
